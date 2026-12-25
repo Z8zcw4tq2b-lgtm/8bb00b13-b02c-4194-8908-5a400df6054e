@@ -489,7 +489,8 @@
     <div class="bg-ambient"></div>
     <div class="bg-noise"></div>
 
-    <audio id="bg-music" preload="none" loop>
+    <!-- 改为 preload="auto" 让音频尽早准备 -->
+    <audio id="bg-music" preload="auto" loop>
         <source src="https://jsnz.pages.dev/f/c1146e89.mp3" type="audio/mpeg">
     </audio>
 
@@ -609,23 +610,42 @@
     
     <script>
         (function() {
-            const initNonCritical = () => {
-                const audioEl = document.getElementById('bg-music');
-                if (audioEl) {
-                    audioEl.volume = 0.55;
-                    const tryPlay = () => {
-                        audioEl.play().catch(() => {});
-                    };
-                    const onFirstInteract = () => {
-                        if (!audioEl.paused && audioEl.currentTime > 0) return;
-                        tryPlay();
-                        window.removeEventListener('touchstart', onFirstInteract);
-                        window.removeEventListener('click', onFirstInteract);
-                    };
-                    window.addEventListener('touchstart', onFirstInteract, { once: true, passive: true });
-                    window.addEventListener('click', onFirstInteract, { once: true, passive: true });
-                }
+            // ===== 音乐播放逻辑：独立提前绑定，碰到任意位置立刻尝试播放 =====
+            const audioEl = document.getElementById('bg-music');
+            if (audioEl) {
+                audioEl.volume = 0.55;
 
+                const tryPlayMusic = () => {
+                    if (!audioEl.paused && audioEl.currentTime > 0) return;
+                    const p = audioEl.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => {});
+                    }
+                };
+
+                // 页面加载后立刻尝试一次
+                tryPlayMusic();
+                window.addEventListener('load', tryPlayMusic, { once: true });
+
+                // 只要碰到页面任意位置，立即播放
+                const onInteract = () => {
+                    tryPlayMusic();
+                    // 如果已经开始播放，移除监听；如果仍被拦截，保留监听以便再次触碰时重试
+                    if (!audioEl.paused) {
+                        window.removeEventListener('touchstart', onInteract);
+                        window.removeEventListener('pointerdown', onInteract);
+                        window.removeEventListener('mousedown', onInteract);
+                        window.removeEventListener('keydown', onInteract);
+                    }
+                };
+
+                window.addEventListener('touchstart', onInteract, { passive: true });
+                window.addEventListener('pointerdown', onInteract, { passive: true });
+                window.addEventListener('mousedown', onInteract, { passive: true });
+                window.addEventListener('keydown', onInteract, { passive: true });
+            }
+
+            const initNonCritical = () => {
                 const themeToggle = document.getElementById('themeToggleCorner');
                 const themeIconSpan = document.getElementById('themeIcon');
                 const DARK_CLASS = 'dark';
@@ -691,11 +711,10 @@
                     links.classList.toggle('collapsed', isCollapsed);
                 });
 
-                // 横幅：不记录关闭状态，每次刷新都显示
+                // 横幅：每次刷新都显示
                 const promoBanner = document.getElementById('promoBanner');
                 const closeBannerBtn = document.getElementById('closeBannerBtn');
 
-                // 清除旧版可能残留的关闭标记
                 localStorage.removeItem('promo_banner_closed');
                 promoBanner.classList.remove('hidden');
                 document.body.classList.remove('banner-closed');
