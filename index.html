@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Jsnzkpg - 裤佬导航</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,284 +11,342 @@
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
+
+        /* ===== 极致轻量背景 ===== */
         .bg-ambient {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
+            inset: 0;
             z-index: -2;
-            overflow: hidden;
             background-color: #f5f5f7;
-            transition: background-color 0.5s ease;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(220, 208, 255, 0.55) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(180, 216, 255, 0.5) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(194, 240, 251, 0.45) 0%, transparent 50%),
+                radial-gradient(circle at 20% 90%, rgba(255, 224, 240, 0.45) 0%, transparent 45%);
+            transition: background-color 0.3s ease;
         }
         body.dark .bg-ambient {
             background-color: #0a0a0f;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(60, 30, 122, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(19, 58, 112, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(17, 94, 110, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 20% 90%, rgba(97, 30, 75, 0.4) 0%, transparent 45%);
         }
+
         .bg-noise {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
+            inset: 0;
             z-index: -1;
             pointer-events: none;
-            opacity: 0.05;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
         }
         body.dark .bg-noise {
-            opacity: 0.08;
+            opacity: 0.05;
         }
-        .bg-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.8;
-            will-change: transform;
-            animation: floatOrb 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        body.dark .bg-orb {
-            opacity: 0.45;
-            filter: blur(100px);
-        }
-        .orb-1 { width: 50vw; height: 50vw; background: #dcd0ff; top: -10%; left: -10%; animation-duration: 22s; }
-        .orb-2 { width: 60vw; height: 60vw; background: #b4d8ff; bottom: -20%; right: -10%; animation-duration: 28s; animation-delay: -5s; }
-        .orb-3 { width: 45vw; height: 45vw; background: #c2f0fb; top: 40%; left: 40%; animation-duration: 25s; animation-delay: -10s; }
-        .orb-4 { width: 40vw; height: 40vw; background: #ffe0f0; bottom: 10%; left: -10%; animation-duration: 30s; animation-delay: -15s; }
-        body.dark .orb-1 { background: #3c1e7a; }
-        body.dark .orb-2 { background: #133a70; }
-        body.dark .orb-3 { background: #115e6e; }
-        body.dark .orb-4 { background: #611e4b; }
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-            33% { transform: translate(5vw, 8vh) scale(1.1) rotate(10deg); }
-            66% { transform: translate(-8vw, 5vh) scale(0.95) rotate(-5deg); }
-            100% { transform: translate(5vw, -5vh) scale(1.05) rotate(5deg); }
-        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro Icons", sans-serif;
-            color: #000000;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", sans-serif;
+            color: #1d1d1f;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             min-height: 100vh;
+            min-height: 100dvh;
             align-items: center;
-            padding: 16px 16px env(safe-area-inset-bottom);
+            padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
             letter-spacing: -0.4px;
             overflow-x: hidden;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
             position: relative;
+            text-rendering: optimizeSpeed;
+            -webkit-font-smoothing: antialiased;
         }
         body.dark {
             color: #f5f5f7;
         }
+
         .theme-toggle-corner {
             position: fixed;
             top: 16px;
             right: 16px;
             z-index: 1000;
-            background: rgba(120, 120, 128, 0.4);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
+            background: rgba(230, 230, 238, 0.88);
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 0.5px solid rgba(255, 255, 255, 0.3);
+            border: 0.5px solid rgba(255, 255, 255, 0.6);
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: background 0.15s ease, transform 0.1s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            user-select: none;
         }
         body.dark .theme-toggle-corner {
-            background: rgba(40, 40, 48, 0.5);
+            background: rgba(55, 55, 65, 0.9);
             border-color: rgba(255, 255, 255, 0.12);
         }
         .theme-toggle-corner:active {
             transform: scale(0.92);
         }
         .toggle-icon {
-            font-size: 20px;
-            font-weight: 500;
+            font-size: 18px;
+            line-height: 1;
         }
+
         .container {
             width: 100%;
             max-width: 390px;
-            transform-style: preserve-3d;
-            perspective: 1200px;
         }
-        .marquee-wrapper {
+
+        /* ===== 横幅卡片：100%宽度，两行扁小高度，紧凑精致 ===== */
+        .banner-card {
             width: 100%;
-            overflow: hidden;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            background: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
-            border: 0.5px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04), 0 0.5px 0 rgba(255, 255, 255, 0.8) inset;
-            padding: 0 4px;
-            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
-        }
-        body.dark .marquee-wrapper {
-            background: rgba(28, 28, 35, 0.35);
-            border: 0.5px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-        }
-        .marquee-track {
+            margin: 0 auto 10px auto;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(246, 246, 250, 0.85));
+            border-radius: 14px;
+            border: 0.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 2px 10px rgba(80, 60, 180, 0.05),
+                0 1px 0 rgba(255, 255, 255, 0.9) inset;
+            padding: 8px 10px;
+            position: relative;
             display: flex;
-            white-space: nowrap;
-            animation: marqueeScroll 14s linear infinite;
-            width: max-content;
-            padding: 10px 0;
-            will-change: transform;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
-        .marquee-track a {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 600;
+        body.dark .banner-card {
+            background: linear-gradient(145deg, rgba(38, 38, 48, 0.94), rgba(26, 26, 34, 0.9));
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.28),
+                0 1px 0 rgba(255, 255, 255, 0.05) inset;
+        }
+        .banner-card.hidden {
+            display: none;
+        }
+
+        .banner-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .banner-title {
+            font-size: 11px;
+            font-weight: 700;
             color: #1d1d1f;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        body.dark .banner-title {
+            color: #f4f4f8;
+        }
+
+        .banner-desc {
+            font-size: 9px;
+            font-weight: 500;
+            color: rgba(29, 29, 31, 0.6);
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+        body.dark .banner-desc {
+            color: rgba(244, 244, 248, 0.58);
+        }
+
+        .banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .banner-buy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            background: linear-gradient(135deg, #6e5ae6 0%, #8b7cf6 100%);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
             text-decoration: none;
-            padding: 0 20px;
-            letter-spacing: 0.2px;
-            background: linear-gradient(135deg, #1d1d1f 0%, #3a3a3e 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            transition: opacity 0.2s;
+            padding: 4px 8px;
+            border-radius: 999px;
+            box-shadow: 0 1px 5px rgba(110, 90, 230, 0.25);
+            white-space: nowrap;
+            transition: transform 0.12s ease, opacity 0.15s ease;
         }
-        body.dark .marquee-track a {
-            background: linear-gradient(135deg, #f5f5f7 0%, #b0b0b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .banner-buy-btn:active {
+            transform: scale(0.96);
+            opacity: 0.9;
         }
-        .marquee-track a:active {
-            opacity: 0.6;
+        .banner-buy-btn svg {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
         }
-        .marquee-track:hover {
-            animation-play-state: paused;
+
+        .banner-close {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.06);
+            color: #777;
+            font-size: 11px;
+            font-weight: 500;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+            user-select: none;
         }
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        body.dark .banner-close {
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
         }
+        .banner-close:active {
+            background: rgba(0, 0, 0, 0.14);
+            color: #222;
+            transform: scale(0.9);
+        }
+        body.dark .banner-close:active {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+
+        /* 关闭横幅后保持整体垂直居中 */
+        body.banner-closed .header-area {
+            margin-top: 0;
+        }
+
+        /* ===== 头部区域 ===== */
         .header-area {
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             text-align: center;
-            animation: iosIntro 0.9s cubic-bezier(0.15, 0.95, 0.3, 1) both;
+            animation: iosIntro 0.5s cubic-bezier(0.15, 0.95, 0.3, 1) both;
         }
         h1 {
             font-size: 27px;
             font-weight: 700;
             letter-spacing: -0.8px;
             color: #1d1d1f;
-            margin-bottom: 18px;
-            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.02);
-            transition: color 0.2s;
+            margin-bottom: 16px;
         }
         body.dark h1 {
             color: #f5f5f7;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         }
         .avatar-wrapper {
             position: relative;
-            width: 94px;
-            height: 94px;
-            margin: 0 auto 16px auto;
-            transform-style: preserve-3d;
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 14px auto;
         }
         .avatar-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+            border-radius: 22px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
             border: 0.5px solid rgba(0, 0, 0, 0.05);
-            transition: transform 0.5s cubic-bezier(0.15, 0.95, 0.3, 1);
+            transition: transform 0.18s ease;
+            display: block;
         }
         .avatar-img:active {
-            transform: scale(0.95) translateZ(10px);
+            transform: scale(0.96);
         }
         .subtitle {
-            font-size: 14.5px;
-            color: rgba(29, 29, 31, 0.7);
+            font-size: 14px;
+            color: rgba(29, 29, 31, 0.66);
             line-height: 1.5;
             padding: 0 24px;
             font-weight: 500;
-            margin-bottom: 18px;
-            transition: color 0.2s;
+            margin-bottom: 16px;
         }
         body.dark .subtitle {
-            color: rgba(245, 245, 247, 0.6);
+            color: rgba(245, 245, 247, 0.58);
         }
+
         .social-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
-            padding: 0 4px;
-            margin-bottom: 8px;
+            padding: 0 2px;
+            margin-bottom: 6px;
         }
         .social-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 0.5px solid rgba(255, 255, 255, 0.6);
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 0.5px solid rgba(255, 255, 255, 0.85);
             border-radius: 14px;
             padding: 10px 12px;
             font-size: 13px;
             font-weight: 600;
             color: #1d1d1f;
             text-decoration: none;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            transition: background-color 0.2s, transform 0.15s cubic-bezier(0.15, 0.95, 0.3, 1), border-color 0.2s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+            transition: background 0.15s ease, transform 0.1s ease;
         }
         body.dark .social-btn {
-            background: rgba(40, 40, 48, 0.4);
-            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(44, 44, 54, 0.78);
+            border-color: rgba(255, 255, 255, 0.09);
             color: #efeff4;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
         }
         .social-btn:active {
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(0, 0, 0, 0.07);
             transform: scale(0.96);
         }
         body.dark .social-btn:active {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.13);
         }
         .social-btn svg {
-            margin-right: 6px;
             flex-shrink: 0;
         }
+
         .ios-card {
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(35px) saturate(210%);
-            -webkit-backdrop-filter: blur(35px) saturate(210%);
+            background: rgba(255, 255, 255, 0.72);
             border-radius: 20px;
             margin-top: 12px;
             overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04), 0 0.5px 0 rgba(255, 255, 255, 0.8) inset;
-            border: 0.5px solid rgba(255, 255, 255, 0.6);
-            animation: iosIntro 0.9s cubic-bezier(0.15, 0.95, 0.3, 1) 0.08s both;
-            transform: translateZ(0);
-            transition: background 0.3s, box-shadow 0.2s, border-color 0.3s;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.035);
+            border: 0.5px solid rgba(255, 255, 255, 0.85);
+            animation: iosIntro 0.5s cubic-bezier(0.15, 0.95, 0.3, 1) 0.06s both;
+            transition: background 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
         body.dark .ios-card {
-            background: rgba(28, 28, 35, 0.5);
-            border: 0.5px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0.5px 0 rgba(255, 255, 255, 0.05) inset;
+            background: rgba(30, 30, 38, 0.86);
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
         }
         .bookmark-wrapper {
-            padding: 16px 16px 6px 16px;
+            padding: 14px 14px 6px 14px;
         }
         .bookmark {
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.6);
             border-radius: 16px;
-            padding: 14px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
         }
         body.dark .bookmark {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.055);
+            border-color: rgba(255, 255, 255, 0.07);
         }
         .bookmark-header {
             display: flex;
@@ -302,36 +359,49 @@
         }
         .bookmark-title {
             color: #1d1d1f;
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 700;
             text-align: center;
-            letter-spacing: 0.3px;
-            transition: color 0.2s ease;
+            letter-spacing: 0.2px;
         }
         body.dark .bookmark-title {
             color: #f2f2f5;
         }
-        .bookmark-header i.chevron {
+
+        .bookmark-header .chevron {
             position: absolute;
             right: 0;
-            font-size: 14px;
-            color: rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(0, 0, 0, 0.32);
+            transition: transform 0.22s ease;
         }
-        body.dark .bookmark-header i.chevron {
-            color: rgba(255, 255, 255, 0.3);
+        .bookmark-header .chevron::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-right: 1.8px solid currentColor;
+            border-bottom: 1.8px solid currentColor;
+            transform: rotate(45deg) translateY(-1px);
         }
-        .bookmark-header.collapsed i.chevron {
+        body.dark .bookmark-header .chevron {
+            color: rgba(255, 255, 255, 0.34);
+        }
+        .bookmark-header.collapsed .chevron {
             transform: rotate(-90deg);
         }
+
         .bookmark-links {
             display: grid;
             grid-template-rows: 1fr;
             gap: 6px;
-            transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, gap 0.35s ease, margin-top 0.35s ease;
+            transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease, gap 0.28s ease, margin-top 0.28s ease;
             opacity: 1;
             overflow: hidden;
-            margin-top: 12px;
+            margin-top: 10px;
         }
         .bookmark-links.collapsed {
             grid-template-rows: 0fr;
@@ -355,45 +425,46 @@
         .link-item a {
             display: block;
             padding: 10px 12px;
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.85);
             border-radius: 12px;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            font-size: 13.5px;
+            transition: background 0.14s ease, transform 0.09s ease;
             text-align: center;
             color: #1d1d1f;
             text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.9);
             font-weight: 600;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
         }
         body.dark .link-item a {
             color: #efeff4;
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.03);
-            box-shadow: none;
+            background: rgba(255, 255, 255, 0.075);
+            border-color: rgba(255, 255, 255, 0.045);
         }
         .link-item a:active {
-            background: rgba(0, 0, 0, 0.06);
-            transform: scale(0.97);
+            background: rgba(0, 0, 0, 0.08);
+            transform: scale(0.98);
         }
         body.dark .link-item a:active {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.15);
         }
+
         .footer-text {
             font-size: 12.5px;
             color: #8e8e93;
             text-align: center;
             font-weight: 500;
-            padding: 40px 0 10px 0;
-            animation: iosIntro 0.9s cubic-bezier(0.15, 0.95, 0.3, 1) 0.16s both;
+            padding: 28px 0 10px 0;
+            animation: iosIntro 0.5s cubic-bezier(0.15, 0.95, 0.3, 1) 0.12s both;
         }
         body.dark .footer-text {
             color: #63636e;
         }
+
         @keyframes iosIntro {
-            from { opacity: 0; transform: translateY(20px) translateZ(-10px); }
-            to { opacity: 1; transform: translateY(0) translateZ(0); }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+
         audio {
             position: fixed;
             bottom: -30px;
@@ -404,58 +475,68 @@
             pointer-events: none;
             z-index: -1;
         }
-        .bookmark-duplicate {
-            margin-top: 12px;
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-ambient">
-        <div class="bg-orb orb-1"></div>
-        <div class="bg-orb orb-2"></div>
-        <div class="bg-orb orb-3"></div>
-        <div class="bg-orb orb-4"></div>
-    </div>
+    <div class="bg-ambient"></div>
     <div class="bg-noise"></div>
 
-    <audio id="bg-music" preload="auto" loop>
+    <audio id="bg-music" preload="none" loop>
         <source src="https://jsnz.pages.dev/f/c1146e89.mp3" type="audio/mpeg">
     </audio>
 
-    <div class="theme-toggle-corner" id="themeToggleCorner">
+    <div class="theme-toggle-corner" id="themeToggleCorner" aria-label="切换主题">
         <span class="toggle-icon" id="themeIcon">☀️</span>
     </div>
 
     <div class="container">
-        <div class="marquee-wrapper">
-            <div class="marquee-track">
-                <a href="https://kelayunjc.pages.dev" target="_blank">全网最便宜的梯子加速器VPN机场，月付2块钱1000G流量，不限速不限设备不限地区，解锁Gemini/ChatGPT/奈飞</a>
-                <a href="https://kelayunjc.pages.dev" target="_blank">全网最便宜的梯子加速器VPN机场，月付2块钱1000G流量，不限速不限设备不限地区，解锁Gemini/ChatGPT/奈飞</a>
+        <!-- 100%宽度、两行扁平的紧凑横幅卡片 -->
+        <div class="banner-card" id="promoBanner">
+            <div class="banner-main">
+                <div class="banner-title">全网最便宜机场 · 月付 2 元</div>
+                <div class="banner-desc">1000G 流量 · 不限速 · 解锁 Gemini/ChatGPT/奈飞</div>
+            </div>
+            <div class="banner-actions">
+                <a href="https://kelayunjc.pages.dev" target="_blank" rel="noopener" class="banner-buy-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                    立即购买
+                </a>
+                <button class="banner-close" id="closeBannerBtn" aria-label="关闭横幅">×</button>
             </div>
         </div>
 
         <div class="header-area">
             <h1>Jsnzkpg</h1>
             <div class="avatar-wrapper">
-                <img class="avatar-img" src="https://jsnz.pages.dev/f/5ab7e916.gif" alt="裤佬动态头像">
+                <img class="avatar-img" src="https://jsnz.pages.dev/f/5ab7e916.gif" alt="裤佬动态头像" loading="lazy" decoding="async">
             </div>
             <p class="subtitle">请收藏本页域名，永不迷路</p>
             
             <div class="social-grid">
-                <a href="https://t.me/stymei" target="_blank" class="social-btn">
+                <a href="https://t.me/stymei" target="_blank" rel="noopener" class="social-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0088cc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4Z"/></svg>
                     TG频道
                 </a>
-                <a href="https://telegram.me/+j664EmVv8m0wZGVk" target="_blank" class="social-btn">
+                <a href="https://telegram.me/+j664EmVv8m0wZGVk" target="_blank" rel="noopener" class="social-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0088cc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4Z"/></svg>
                     TG群聊
                 </a>
-                <a href="https://github.com/Jsnzkpg/Jsnzkpg" target="_blank" class="social-btn">
+                <a href="https://github.com/Jsnzkpg/Jsnzkpg" target="_blank" rel="noopener" class="social-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></svg>
                     Github仓库
                 </a>
-                <a href="https://445569.pages.dev" target="_blank" class="social-btn">
+                <a href="https://445569.pages.dev" target="_blank" rel="noopener" class="social-btn">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"/></svg>
                     Github加速
                 </a>
@@ -467,11 +548,12 @@
                 <div class="bookmark">
                     <div class="bookmark-header" onclick="toggleBookmark(this)">
                         <div class="bookmark-title">裤佬公益汇总-[网站]</div>
-                        <i class="fas fa-chevron-down chevron"></i>
+                        <span class="chevron"></span>
                     </div>
                     <div class="bookmark-links">
                         <div class="bookmark-links-inner">
                             <div class="link-row"><div class="link-item"><a href="https://526900.xyz">软件下载</a></div></div>
+                            <div class="link-row"><div class="link-item"><a href="https://stymei.cc.cd">裤佬邮局</a></div></div>
                             <div class="link-row"><div class="link-item"><a href="https://ip.jsnzkpg.ccwu.cc">CF优选IP</a></div></div>
                             <div class="link-row"><div class="link-item"><a href="https://iptv.dhsv.eu.org">直播源转换</a></div></div>
                             <div class="link-row"><div class="link-item"><a href="https://githubxz.pages.dev">FM影视同步</a></div></div>
@@ -495,12 +577,12 @@
             </div>
         </div>
 
-        <div class="ios-card bookmark-duplicate">
+        <div class="ios-card">
             <div class="bookmark-wrapper">
                 <div class="bookmark">
                     <div class="bookmark-header" onclick="toggleBookmark(this)">
                         <div class="bookmark-title">裤佬公益汇总-[接口]</div>
-                        <i class="fas fa-chevron-down chevron"></i>
+                        <span class="chevron"></span>
                     </div>
                     <div class="bookmark-links">
                         <div class="bookmark-links-inner">
@@ -512,10 +594,10 @@
                             <div class="link-row"><div class="link-item"><a href="https://jsnzkpg.de5.net/all.m3u">体育赛事直播源</a></div></div>
                             <div class="link-row"><div class="link-item"><a href="https://douyin.445569.xyz/live.m3u">抖音直播源</a></div></div>
                             <div class="link-row"><div class="link-item"><a href="https://kuaishou.445569.xyz/list.m3u">快手直播源</a></div></div>
-                            <div class="link-row"><div class="link-item"><a href="https://hhhy.445569.xyz/live.m3u">虎牙直播源</a></div></div>
-                            <div class="link-row"><div class="link-item"><a href="https://douyu.445569.xyz/live.m3u">斗鱼直播源</a></div></div>
-                            <div class="link-row"><div class="link-item"><a href="https://kugou.445569.xyz/live.m3u">酷狗直播源</a></div></div>
-                            <div class="link-row"><div class="link-item"><a href="https://twitch.445569.xyz/live.m3u">Twitch直播源</a></div></div>
+                            <div class="link-row"><div class="link-item"><a href="https://huya120.445569.xyz/live.m3u">虎牙直播源</a></div></div>
+                            <div class="link-row"><div class="link-item"><a href="https://douyu119.445569.xyz/live.m3u">斗鱼直播源</a></div></div>
+                            <div class="link-row"><div class="link-item"><a href="https://kugou110.445569.xyz/live.m3u">酷狗直播源</a></div></div>
+                            <div class="link-row"><div class="link-item"><a href="https://twitch996.445569.xyz/live.m3u">Twitch直播源</a></div></div>
                             <div class="link-row"><div class="link-item"><a href="https://tiktok.445569.xyz/live.m3u">TikTok直播源[翻墙]</a></div></div>
                         </div>
                     </div>
@@ -528,115 +610,110 @@
     
     <script>
         (function() {
-            const audioEl = document.getElementById('bg-music');
-            let playAttempted = false;
-
-            function attemptAutoPlay() {
-                if (!audioEl || playAttempted) return;
-                audioEl.volume = 0.55;
-                audioEl.play().then(() => {
-                    playAttempted = true;
-                }).catch(err => {
-                    console.log("autoplay blocked, waiting for user gesture");
-                });
-            }
-            attemptAutoPlay();
-
-            const resumePlayOnInteraction = () => {
-                if (!audioEl.paused && audioEl.currentTime > 0) return;
-                audioEl.play().catch(e => console.log("resume failed", e));
-                window.removeEventListener('touchstart', resumePlayOnInteraction);
-                window.removeEventListener('click', resumePlayOnInteraction);
-            };
-            if (audioEl && audioEl.paused) {
-                window.addEventListener('touchstart', resumePlayOnInteraction, { once: true });
-                window.addEventListener('click', resumePlayOnInteraction, { once: true });
-            }
-
-            const themeToggle = document.getElementById('themeToggleCorner');
-            const themeIconSpan = document.getElementById('themeIcon');
-            const DARK_CLASS = 'dark';
-
-            function setTheme(theme) {
-                const isDark = theme === 'dark';
-                if (isDark) {
-                    document.body.classList.add(DARK_CLASS);
-                    themeIconSpan.innerText = '🌙';
-                } else {
-                    document.body.classList.remove(DARK_CLASS);
-                    themeIconSpan.innerText = '☀️';
+            const initNonCritical = () => {
+                const audioEl = document.getElementById('bg-music');
+                if (audioEl) {
+                    audioEl.volume = 0.55;
+                    const tryPlay = () => {
+                        audioEl.play().catch(() => {});
+                    };
+                    const onFirstInteract = () => {
+                        if (!audioEl.paused && audioEl.currentTime > 0) return;
+                        tryPlay();
+                        window.removeEventListener('touchstart', onFirstInteract);
+                        window.removeEventListener('click', onFirstInteract);
+                    };
+                    window.addEventListener('touchstart', onFirstInteract, { once: true, passive: true });
+                    window.addEventListener('click', onFirstInteract, { once: true, passive: true });
                 }
-                localStorage.setItem('kulao_theme', theme);
-            }
 
-            function toggleTheme() {
-                const currentIsDark = document.body.classList.contains(DARK_CLASS);
-                if (currentIsDark) {
-                    setTheme('light');
-                } else {
+                const themeToggle = document.getElementById('themeToggleCorner');
+                const themeIconSpan = document.getElementById('themeIcon');
+                const DARK_CLASS = 'dark';
+
+                function setTheme(theme) {
+                    const isDark = theme === 'dark';
+                    document.body.classList.toggle(DARK_CLASS, isDark);
+                    themeIconSpan.textContent = isDark ? '🌙' : '☀️';
+                    localStorage.setItem('kulao_theme', theme);
+                }
+
+                const savedTheme = localStorage.getItem('kulao_theme');
+                if (savedTheme === 'dark') {
                     setTheme('dark');
-                }
-            }
-
-            const savedTheme = localStorage.getItem('kulao_theme');
-            if (savedTheme === 'dark') {
-                setTheme('dark');
-            } else if (savedTheme === 'light') {
-                setTheme('light');
-            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                setTheme('dark');
-            } else {
-                setTheme('light');
-            }
-            themeToggle.addEventListener('click', toggleTheme);
-
-            window.toggleBookmark = function(headerElement) {
-                const bookmark = headerElement.closest('.bookmark');
-                if (!bookmark) return;
-                const links = bookmark.querySelector('.bookmark-links');
-                if (!links) return;
-                
-                const isCurrentlyCollapsed = headerElement.classList.contains('collapsed');
-                
-                if (isCurrentlyCollapsed) {
-                    headerElement.classList.remove('collapsed');
-                    links.classList.remove('collapsed');
+                } else if (savedTheme === 'light') {
+                    setTheme('light');
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    setTheme('dark');
                 } else {
-                    headerElement.classList.add('collapsed');
-                    links.classList.add('collapsed');
+                    setTheme('light');
                 }
-                
-                const bookmarkId = Array.from(bookmark.parentElement.children).indexOf(bookmark);
-                localStorage.setItem(`bookmark_${bookmarkId}`, !isCurrentlyCollapsed);
-            };
 
-            function initializeBookmarks() {
-                const bookmarks = document.querySelectorAll('.bookmark');
-                bookmarks.forEach((bookmark, index) => {
-                    const storedState = localStorage.getItem(`bookmark_${index}`);
-                    const header = bookmark.querySelector('.bookmark-header');
+                themeToggle.addEventListener('click', () => {
+                    const isDark = document.body.classList.contains(DARK_CLASS);
+                    setTheme(isDark ? 'light' : 'dark');
+                });
+
+                window.toggleBookmark = function(headerElement) {
+                    const bookmark = headerElement.closest('.bookmark');
+                    if (!bookmark) return;
                     const links = bookmark.querySelector('.bookmark-links');
+                    if (!links) return;
+
+                    const isCurrentlyCollapsed = headerElement.classList.contains('collapsed');
+                    headerElement.classList.toggle('collapsed', !isCurrentlyCollapsed);
+                    links.classList.toggle('collapsed', !isCurrentlyCollapsed);
+
+                    const wrapper = bookmark.closest('.bookmark-wrapper');
+                    if (wrapper) {
+                        const siblings = Array.from(wrapper.parentElement.children).filter(el => el.classList.contains('bookmark-wrapper'));
+                        const index = siblings.indexOf(wrapper);
+                        if (index >= 0) {
+                            localStorage.setItem(`bookmark_${index}`, String(!isCurrentlyCollapsed));
+                        }
+                    }
+                };
+
+                const bookmarkWrappers = document.querySelectorAll('.bookmark-wrapper');
+                bookmarkWrappers.forEach((wrapper, index) => {
+                    const storedState = localStorage.getItem(`bookmark_${index}`);
+                    const header = wrapper.querySelector('.bookmark-header');
+                    const links = wrapper.querySelector('.bookmark-links');
                     if (!header || !links) return;
-                    
+
                     let isCollapsed = true;
                     if (storedState !== null) {
                         isCollapsed = storedState === 'true';
                     } else {
                         localStorage.setItem(`bookmark_${index}`, 'true');
-                        isCollapsed = true;
                     }
-                    
-                    if (isCollapsed) {
-                        header.classList.add('collapsed');
-                        links.classList.add('collapsed');
-                    } else {
-                        header.classList.remove('collapsed');
-                        links.classList.remove('collapsed');
-                    }
-                });
-            }
 
-            initializeBookmarks();
+                    header.classList.toggle('collapsed', isCollapsed);
+                    links.classList.toggle('collapsed', isCollapsed);
+                });
+
+                const promoBanner = document.getElementById('promoBanner');
+                const closeBannerBtn = document.getElementById('closeBannerBtn');
+                const BANNER_CLOSED_KEY = 'promo_banner_closed';
+
+                if (localStorage.getItem(BANNER_CLOSED_KEY) === 'true') {
+                    promoBanner.classList.add('hidden');
+                    document.body.classList.add('banner-closed');
+                }
+
+                closeBannerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    promoBanner.classList.add('hidden');
+                    document.body.classList.add('banner-closed');
+                    localStorage.setItem(BANNER_CLOSED_KEY, 'true');
+                });
+            };
+
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(initNonCritical, { timeout: 800 });
+            } else {
+                window.addEventListener('DOMContentLoaded', initNonCritical, { once: true });
+            }
         })();
     </script>
 </body>
