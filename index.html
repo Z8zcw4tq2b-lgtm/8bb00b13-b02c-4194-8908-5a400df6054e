@@ -103,7 +103,7 @@
             max-width: 390px;
         }
 
-        /* ===== 横幅卡片：100%宽度，两行扁小高度，紧凑精致 ===== */
+        /* ===== 横幅卡片：100%宽度，两行扁小高度 ===== */
         .banner-card {
             width: 100%;
             margin: 0 auto 10px auto;
@@ -228,7 +228,6 @@
             color: #fff;
         }
 
-        /* 关闭横幅后保持整体垂直居中 */
         body.banner-closed .header-area {
             margin-top: 0;
         }
@@ -499,7 +498,7 @@
     </div>
 
     <div class="container">
-        <!-- 100%宽度、两行扁平的紧凑横幅卡片 -->
+        <!-- 每次刷新都会显示的横幅卡片 -->
         <div class="banner-card" id="promoBanner">
             <div class="banner-main">
                 <div class="banner-title">全网最便宜机场 · 月付 2 元</div>
@@ -692,20 +691,19 @@
                     links.classList.toggle('collapsed', isCollapsed);
                 });
 
+                // 横幅：不记录关闭状态，每次刷新都显示
                 const promoBanner = document.getElementById('promoBanner');
                 const closeBannerBtn = document.getElementById('closeBannerBtn');
-                const BANNER_CLOSED_KEY = 'promo_banner_closed';
 
-                if (localStorage.getItem(BANNER_CLOSED_KEY) === 'true') {
-                    promoBanner.classList.add('hidden');
-                    document.body.classList.add('banner-closed');
-                }
+                // 清除旧版可能残留的关闭标记
+                localStorage.removeItem('promo_banner_closed');
+                promoBanner.classList.remove('hidden');
+                document.body.classList.remove('banner-closed');
 
                 closeBannerBtn.addEventListener('click', function(e) {
                     e.stopPropagation();
                     promoBanner.classList.add('hidden');
                     document.body.classList.add('banner-closed');
-                    localStorage.setItem(BANNER_CLOSED_KEY, 'true');
                 });
             };
 
